@@ -1,6 +1,15 @@
-\[1\]
-
-Netty, JGroups, Performance, UPerf, TCP, NIO, Non-blocking IO
+# Abstract
+This project experiments with implementing a JGroups protocol using Netty; a powerful NIO Java networking framework. JGroups is a reliable Java messaging service built by Bela Ban and used by many
+applications such as Infinispan and the JBoss clustering service. The current JGroups transport layer is
+a bespoke blocking TCP protocol. In this project, a Netty based protocol was created and benchmarked
+on throughput against the TCP protocol. The benchmarking was done using the UPerf test included in
+JGroups and was run with an exponentially increasing payload and cluster size. The results from this test
+showed up to a 62% increase in throughput with Netty when the payload size was at 1MB with a cluster
+size of 12 nodes on 12 VMs. Furthermore, Netty on average had a 14% increase in throughput than TCP
+with a limited amount of threads, while TCP thrived with a higher thread count due to the one thread
+per connection model used in JGroups[1]. Moreover, at 45 nodes with a thread pool of 500 threads, Netty
+performance was down by -11% on average compared to the 200 thread where it was up by 13%. The results of this project suggest Netty could potentially be used instead of TCP for use-cases that have limited
+resources and are expecting many concurrent users.
 
 # Introduction
 
@@ -1174,6 +1183,3 @@ Available: <https://dl.acm.org/doi/10.1145/1813654.1813656>. \[Accessed:
 </div>
 
 </div>
-
-1.  Email: [` 
-    b.mathew@newcastle.ac.uk `](mailto:s.jackiewicz@newcastle.ac.uk)
